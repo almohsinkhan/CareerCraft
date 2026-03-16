@@ -1,0 +1,230 @@
+{% extends 'vault/base.html' %}
+{% block content %}
+<div class="row">
+    <!-- Left Column: Add New Data -->
+    <div class="col-md-5 mb-4">
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-white border-bottom-0 pt-4 pb-0">
+                <h4 class="mb-0 text-primary">Profile</h4>
+            </div>
+            <div class="card-body">
+                <form method="post" action="{% url 'dashboard' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="type" value="profile">
+                    <div class="mb-2"><input type="text" class="form-control" name="full_name" value="{{ profile.full_name|default:'' }}" placeholder="Full Name" required></div>
+                    <div class="mb-2"><input type="email" class="form-control" name="email" value="{{ profile.email|default:'' }}" placeholder="Email" required></div>
+                    <div class="mb-2"><input type="text" class="form-control" name="phone" value="{{ profile.phone|default:'' }}" placeholder="Phone" required></div>
+                    <div class="mb-2"><input type="text" class="form-control" name="location" value="{{ profile.location|default:'' }}" placeholder="Location"></div>
+                    <div class="mb-2"><input type="text" class="form-control" name="headline" value="{{ profile.headline|default:'' }}" placeholder="Professional Headline"></div>
+                    <div class="mb-2"><input type="url" class="form-control" name="linkedin_url" value="{{ profile.linkedin_url|default:'' }}" placeholder="LinkedIn URL"></div>
+                    <div class="mb-3"><input type="url" class="form-control" name="github_url" value="{{ profile.github_url|default:'' }}" placeholder="GitHub URL"></div>
+                    <button type="submit" class="btn btn-primary w-100 fw-bold">Save Profile</button>
+                </form>
+            </div>
+        </div>
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white border-bottom-0 pt-4 pb-0">
+                <h4 class="mb-0 text-primary">➕ Add to Vault</h4>
+            </div>
+            <div class="card-body">
+                <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#pills-exp"
+                            type="button">Experience</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pills-proj"
+                            type="button">Project</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pills-skill"
+                            type="button">Skill</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pills-github"
+                            type="button">GitHub Import</button>
+                    </li>
+                </ul>
+                <div class="tab-content" id="pills-tabContent">
+                    <!-- Experience Form -->
+                    <div class="tab-pane fade show active" id="pills-exp">
+                        <form method="post" action="{% url 'dashboard' %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="type" value="experience">
+                            <div class="mb-2"><input type="text" class="form-control" name="company"
+                                    placeholder="Company" required></div>
+                            <div class="mb-2"><input type="text" class="form-control" name="role" placeholder="Role"
+                                    required></div>
+                            <div class="mb-2"><input type="text" class="form-control" name="location"
+                                    placeholder="Location"></div>
+                            <div class="row mb-2">
+                                <div class="col"><input type="date" class="form-control" name="start_date" required>
+                                </div>
+                                <div class="col"><input type="date" class="form-control" name="end_date"
+                                        placeholder="End (Optional)"></div>
+                            </div>
+                            <div class="mb-3"><textarea class="form-control" name="description" rows="4"
+                                    placeholder="Description/Achievements" required></textarea></div>
+                            <button type="submit" class="btn btn-primary w-100 fw-bold">Save Experience</button>
+                        </form>
+                    </div>
+                    <!-- Project Form -->
+                    <div class="tab-pane fade" id="pills-proj">
+                        <form method="post" action="{% url 'dashboard' %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="type" value="project">
+                            <div class="mb-2"><input type="text" class="form-control" name="title"
+                                    placeholder="Project Title" required></div>
+                            <div class="mb-2"><input type="text" class="form-control" name="tech_stack"
+                                    placeholder="Tech Stack (comma separated)" required></div>
+                            <div class="mb-2"><input type="url" class="form-control" name="link"
+                                    placeholder="Project URL (Optional)"></div>
+                            <div class="mb-3"><textarea class="form-control" name="description" rows="4"
+                                    placeholder="Detailed Description" required></textarea></div>
+                            <button type="submit" class="btn btn-primary w-100 fw-bold">Save Project</button>
+                        </form>
+                    </div>
+                    <!-- Skill Form -->
+                    <div class="tab-pane fade" id="pills-skill">
+                        <form method="post" action="{% url 'dashboard' %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="type" value="skill">
+                            <div class="mb-2"><input type="text" class="form-control" name="name"
+                                    placeholder="Skill Name" required></div>
+                            <div class="mb-2">
+                                <select class="form-select" name="category" required>
+                                    <option value="Soft Skill">Soft Skill</option>
+                                    <option value="Hard Skill">Hard Skill</option>
+                                    <option value="Tool">Tool</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <select class="form-select" name="proficiency_level">
+                                    <option value="Beginner">Beginner</option>
+                                    <option value="Intermediate">Intermediate</option>
+                                    <option value="Expert">Expert</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 fw-bold">Save Skill</button>
+                        </form>
+                    </div>
+                    <div class="tab-pane fade" id="pills-github">
+                        <form method="post" action="{% url 'dashboard' %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="type" value="github_import">
+                            <div class="mb-2">
+                                <input type="text" class="form-control" name="github_username"
+                                    value="{{ last_github_username }}" placeholder="GitHub Username" required>
+                            </div>
+                            <p class="small text-muted mb-3">
+                                Imports all non-forked public repositories and summarizes each README into 3 professional vault sentences.
+                            </p>
+                            <button type="submit" class="btn btn-dark w-100 fw-bold">Import GitHub Projects</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column: Vault Overview -->
+    <div class="col-md-7">
+        <h4 class="mb-3 text-secondary">Your Master Vault</h4>
+
+        <div class="card shadow-sm border-0 mb-3">
+            <div class="card-body">
+                <h5 class="mb-1">{{ profile.full_name|default:"Complete your profile" }}</h5>
+                <p class="text-muted mb-1">{{ profile.headline|default:"Add your professional headline to personalize generated resumes." }}</p>
+                <small class="text-muted">
+                    {{ profile.email|default:"" }}
+                    {% if profile.phone %} | {{ profile.phone }}{% endif %}
+                    {% if profile.location %} | {{ profile.location }}{% endif %}
+                </small>
+            </div>
+        </div>
+
+        <div class="accordion" id="vaultAccordion">
+            <div class="accordion-item shadow-sm border-0 mb-2">
+                <h2 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#collapseExp">
+                        Experiences ({{ experiences|length }})
+                    </button>
+                </h2>
+                <div id="collapseExp" class="accordion-collapse collapse show" data-bs-parent="#vaultAccordion">
+                    <div class="accordion-body">
+                        {% for exp in experiences %}
+                        <div class="mb-3 pb-2 border-bottom">
+                            <strong>{{ exp.role }}</strong> at {{ exp.company }} <br>
+                            <small class="text-muted">{{ exp.start_date }} - {{ exp.end_date|default:"Present"
+                                }}{% if exp.location %} | {{ exp.location }}{% endif %}</small>
+                            <p class="mb-0 mt-1 small">{{ exp.description|truncatewords:20 }}</p>
+                        </div>
+                        {% empty %}
+                        <p class="text-muted">No experiences added yet.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item shadow-sm border-0 mb-2">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#collapseProj">
+                        Projects ({{ projects|length }})
+                    </button>
+                </h2>
+                <div id="collapseProj" class="accordion-collapse collapse" data-bs-parent="#vaultAccordion">
+                    <div class="accordion-body">
+                        {% for proj in projects %}
+                        <div class="mb-3 pb-2 border-bottom">
+                            <strong>{{ proj.title }}</strong> <small class="text-muted">[{{ proj.tech_stack }}]</small>
+                            {% if proj.github_username %}
+                            <div><small class="text-muted">GitHub: @{{ proj.github_username }}</small></div>
+                            {% endif %}
+                            <p class="mb-0 mt-1 small">{{ proj.description|truncatewords:20 }}</p>
+                        </div>
+                        {% empty %}
+                        <p class="text-muted">No projects added yet.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item shadow-sm border-0 mb-4">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#collapseSkill">
+                        Skills ({{ skills|length }})
+                    </button>
+                </h2>
+                <div id="collapseSkill" class="accordion-collapse collapse" data-bs-parent="#vaultAccordion">
+                    <div class="accordion-body">
+                        {% for skill in skills %}
+                        <span class="badge bg-secondary mb-1">{{ skill.name }} ({{ skill.proficiency_level }})</span>
+                        {% empty %}
+                        <p class="text-muted">No skills added yet.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h4 class="mt-5 mb-3 text-secondary">Generated Resumes</h4>
+        <div class="list-group shadow-sm">
+            {% for res in resumes %}
+            <a href="{% url 'resume_detail' res.id %}" class="list-group-item list-group-item-action">
+                <div class="d-flex w-100 justify-content-between">
+                    <h6 class="mb-1">Target Role Resume</h6>
+                    <small class="text-muted">{{ res.created_at|date:"M d, Y" }}</small>
+                </div>
+                <small class="text-muted">Click to view generated tailored resume inside.</small>
+            </a>
+            {% empty %}
+            <div class="list-group-item text-muted">No resumes generated yet. Head to "Tailor My Resume" to create one.
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

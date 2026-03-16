@@ -1,0 +1,9 @@
+Django>=5.2,<6.0
+langchain>=1.0
+langgraph>=0.2
+langchain-groq>=0.2
+PyGithub>=2.5
+weasyprint>=66.0
+python-dotenv>=1.0
+rank_bm25>=0.2
+sentence-transformers>=3.0

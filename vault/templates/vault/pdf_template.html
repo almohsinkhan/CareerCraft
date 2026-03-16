@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Resume</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 1.4cm;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 11pt;
+            line-height: 1.45;
+            color: #1f2933;
+        }
+
+        h1 {
+            font-size: 23pt;
+            text-align: center;
+            margin-bottom: 4px;
+            color: #000;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 12pt;
+            margin-bottom: 18px;
+            border-bottom: 1px solid #cbd5e1;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 13pt;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            border-bottom: 1px solid #64748b;
+            padding-bottom: 3px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
+
+        h3 {
+            font-size: 12pt;
+            margin: 0;
+            margin-bottom: 5px;
+        }
+
+        p {
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+
+        ul {
+            margin-top: 5px;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 5px;
+        }
+
+        .item {
+            margin-bottom: 15px;
+        }
+
+        .summary {
+            margin-bottom: 14px;
+        }
+
+        .muted {
+            color: #52606d;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>{{ resume.generated_content.profile.full_name }}</h1>
+    <div class="subtitle">
+        {{ resume.generated_content.profile.headline }}
+        <br>
+        {{ resume.generated_content.profile.email }}
+        {% if resume.generated_content.profile.phone %} | {{ resume.generated_content.profile.phone }}{% endif %}
+        {% if resume.generated_content.profile.location %} | {{ resume.generated_content.profile.location }}{% endif %}
+        <br>
+        {% if resume.generated_content.profile.linkedin_url %}LinkedIn: {{ resume.generated_content.profile.linkedin_url }}{% endif %}
+        {% if resume.generated_content.profile.github_url %} {% if resume.generated_content.profile.linkedin_url %}|{% endif %} GitHub: {{ resume.generated_content.profile.github_url }}{% endif %}
+    </div>
+
+    {% if resume.generated_content.professional_summary %}
+    <h2>Professional Summary</h2>
+    <p class="summary">{{ resume.generated_content.professional_summary }}</p>
+    {% endif %}
+
+    <h2>Skill Match Score</h2>
+    <p><strong>{{ resume.generated_content.skill_match_score|default:0 }}%</strong> skill alignment based on job-demanded skills versus saved user skills.</p>
+    {% if resume.generated_content.matched_skills %}
+    <p><strong>Matched Skills:</strong> {{ resume.generated_content.matched_skills|join:", " }}</p>
+    {% endif %}
+    {% if resume.generated_content.missing_skills %}
+    <p><strong>Missing or Weak Match Areas:</strong> {{ resume.generated_content.missing_skills|join:", " }}</p>
+    {% endif %}
+
+    <h2>Core Skills</h2>
+    <p>{{ resume.generated_content.skills|join:", " }}</p>
+
+    {% if resume.generated_content.match_notes %}
+    <h2>Match Notes</h2>
+    <ul>
+        {% for note in resume.generated_content.match_notes %}
+        <li>{{ note }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+    <h2>Target Role Alignment</h2>
+    <ul>
+        {% for item in resume.generated_content.selection_criteria %}
+        <li>{{ item }}</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Professional Experience</h2>
+    {% for exp in resume.generated_content.experiences %}
+    <div class="item">
+        <h3>{{ exp.title }}</h3>
+        <div class="muted">{{ exp.subtitle }}</div>
+        <ul>
+            {% for point in exp.bullet_points %}
+            <li>{{ point }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% empty %}
+    <p>No experiences selected.</p>
+    {% endfor %}
+
+    <h2>Key Projects</h2>
+    {% for proj in resume.generated_content.projects %}
+    <div class="item">
+        <h3>{{ proj.title }}</h3>
+        <div class="muted">{{ proj.subtitle }}</div>
+        <ul>
+            {% for point in proj.bullet_points %}
+            <li>{{ point }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% empty %}
+    <p>No projects selected.</p>
+    {% endfor %}
+</body>
+
+</html>
